@@ -1,0 +1,30 @@
+services:
+#  order-service:
+#    build:
+#      context: ./order-service
+#    environment:
+#      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres:5432/${DB_NAME}?schema=orders
+#    depends_on:
+#      - postgres
+
+#  product-service:
+#    build:
+#      context: ./product-service
+#    environment:
+#      DATABASE_URL: postgres://${DB_USER}:${DB_PASSWORD}@postgres:5432/${DB_NAME}?schema=products
+#    depends_on:
+#      - postgres
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgData:/var/lib/postgresql/data
+
+volumes:
+  pgData:
